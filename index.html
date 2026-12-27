@@ -1,463 +1,922 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Blob Studies</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="/images/cia.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                    },
-                    colors: {
-                        blob: {
-                            light: '#a5b4fc', // Indigo-300
-                            DEFAULT: '#6366f1', // Indigo-500
-                            dark: '#4338ca', // Indigo-700
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="icon" type="image/png" href="images/cia.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+        rel="stylesheet">
     <style>
-        .blob-shape {
-            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        :root {
+            --bg: #f6f5f0;
+            --surface: #ffffff;
+            --surface-muted: #efede6;
+            --ink: #18181b;
+            --ink-muted: #52525b;
+            --border: #dcd9cf;
+            --accent: #1e3a5f;
+            --accent-hover: #152943;
+            --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --serif: "Newsreader", Georgia, "Times New Roman", serif;
+            --max: 1120px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(246, 245, 240, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-height: 64px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9375rem;
+        }
+
+        .nav-links a {
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 56px 0 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+            margin: 0 0 12px;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            font-family: var(--serif);
+            font-size: clamp(2.25rem, 4vw, 3.1rem);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+        }
+
+        .lead {
+            margin: 0 0 24px;
+            color: var(--ink-muted);
+            font-size: 1.0625rem;
+            max-width: 56ch;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink);
+        }
+
+        .btn:hover {
+            text-decoration: none;
+            border-color: var(--ink-muted);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .featured-video {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .embed-16x9 {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #111;
+        }
+
+        .embed-16x9 iframe {
             position: absolute;
-            /* Removed the animation from here so we can apply them individually */
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
         }
 
-        /* Path 1: Clockwise and down/right */
-        @keyframes float1 {
+        .caption {
+            padding: 10px 14px;
+            font-size: 0.875rem;
+            color: var(--ink-muted);
+            border-top: 1px solid var(--border);
+        }
 
-            0%,
-            100% {
-                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-                transform: translate(0, 0) scale(1) rotate(0deg);
-            }
+        /* Sections */
+        .section {
+            padding: 52px 0;
+            border-bottom: 1px solid var(--border);
+        }
 
-            33% {
-                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
-                transform: translate(15vw, 10vh) scale(1.2) rotate(120deg);
-            }
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
 
-            66% {
-                border-radius: 50% 40% 60% 50% / 40% 50% 60% 50%;
-                transform: translate(-5vw, 20vh) scale(0.9) rotate(240deg);
+        h2 {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+
+        .section-sub {
+            margin: 4px 0 0;
+            color: var(--ink-muted);
+            font-size: 0.9375rem;
+        }
+
+        /* Course Switcher */
+        .course-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            font-family: var(--mono);
+            font-size: 0.8125rem;
+            padding: 7px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink-muted);
+            cursor: pointer;
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+        }
+
+        .course-panel[hidden] {
+            display: none;
+        }
+
+        /* Lesson Cards */
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
+        }
+
+        .lesson-card {
+            display: flex;
+            flex-direction: column;
+            padding: 18px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--ink);
+        }
+
+        .lesson-card:hover {
+            border-color: var(--accent);
+            text-decoration: none;
+        }
+
+        .lesson-meta {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+            margin-bottom: 10px;
+        }
+
+        .lesson-card h3 {
+            margin: 0 0 8px;
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .lesson-card p {
+            margin: 0 0 16px;
+            color: var(--ink-muted);
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .lesson-foot {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8125rem;
+            color: var(--ink-muted);
+            padding-top: 12px;
+            border-top: 1px solid var(--surface-muted);
+        }
+
+        .lesson-foot strong {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .empty-course {
+            padding: 20px;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            color: var(--ink-muted);
+            font-size: 0.9375rem;
+        }
+
+        /* Video Grids */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .placeholder-slot {
+            aspect-ratio: 16 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            background: var(--surface-muted);
+            color: var(--ink-muted);
+            font-family: var(--mono);
+            font-size: 0.8125rem;
+        }
+
+        /* Footer */
+        .site-footer {
+            padding: 28px 0 44px;
+            color: var(--ink-muted);
+            font-size: 0.875rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
             }
         }
 
-        /* Path 2: Counter-clockwise and up/left */
-        @keyframes float2 {
-
-            0%,
-            100% {
-                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-                transform: translate(0, 0) scale(1) rotate(0deg);
-            }
-
-            33% {
-                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-                transform: translate(-15vw, -15vh) scale(1.3) rotate(-120deg);
-            }
-
-            66% {
-                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
-                transform: translate(10vw, -10vh) scale(0.8) rotate(-240deg);
-            }
+        .notice-bar {
+            background: var(--surface-muted);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.875rem;
         }
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+        .notice-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 42px;
+            padding: 6px 0;
         }
 
-        #lesson-slider {
-            background: transparent !important;
-            background-color: transparent !important;
-            backdrop-filter: none !important;
-            /* This kills the ghostly milky blur */
-            -webkit-backdrop-filter: none !important;
-            box-shadow: none !important;
-            border: none !important;
+        .notice-viewport {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .notice-track {
+            display: flex;
+            transition: transform 280ms ease;
+            will-change: transform;
+        }
+
+        .notice-slide {
+            flex: 0 0 100%;
+            min-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .notice-label {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+            margin-right: 8px;
+        }
+
+        .notice-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .notice-btn {
+            width: 26px;
+            height: 26px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--surface);
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 0.8125rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .notice-btn:hover {
+            border-color: var(--ink-muted);
+        }
+
+        .notice-count {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+            min-width: 3ch;
+            text-align: center;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .notice-track {
+                transition: none;
+            }
         }
     </style>
 </head>
 
-<body class="bg-slate-950 text-slate-300 antialiased overflow-x-hidden relative">
-
-    <div class="fixed inset-0 w-full h-full overflow-hidden pointer-events-none z-[-1]">
-
-        <div class="blob-shape top-[5%] left-[5%] w-96 h-96 opacity-20 blur-2xl mix-blend-screen"
-            style="animation: float1 18s ease-in-out infinite; background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 100%);">
+<body>
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a class="brand" href="#top">
+                <img src="images/cia.png" alt="Blob Studies mark">
+                <span>Blob Studies</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#courses">Lessons</a>
+                <a href="#animations">Animations</a>
+                <a href="#mike-benz">Benz Clips</a>
+                <a href="#my-channel">Chungstream</a>
+            </nav>
         </div>
-
-        <div class="blob-shape top-[30%] right-[10%] w-[25rem] h-[25rem] opacity-20 blur-2xl mix-blend-screen"
-            style="animation: float2 24s ease-in-out infinite; background: linear-gradient(135deg, #fbcfe8 0%, #ec4899 100%);">
-        </div>
-
-        <div class="blob-shape bottom-[10%] left-[25%] w-[30rem] h-[30rem] opacity-20 blur-2xl mix-blend-screen"
-            style="animation: float1 15s ease-in-out infinite; background: linear-gradient(135deg, #93c5fd 0%, #3b82f6 100%);">
-        </div>
-
-        <div class="blob-shape bottom-[15%] right-[15%] w-80 h-80 opacity-20 blur-2xl mix-blend-screen"
-            style="animation: float2 22s ease-in-out infinite; background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 100%);">
-        </div>
-
-    </div>
-
-    <header class="sticky top-0 z-50 w-full">
-
-        <nav class="w-full bg-slate-900 backdrop-blur-xl py-4 flex justify-center relative">
-            <div class="container mx-auto px-6 flex justify-between items-center">
-                <a href="" class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-                    <img src="images/cia.png" alt="Blob Studies Logo" class="w-8 h-8 object-contain">
-                    Blob Studies
-                </a>
-                <div class="space-x-6 font-semibold">
-
-                    <button onclick="document.getElementById('CBS101').scrollIntoView({ behavior: 'smooth' })"
-                        class="hover:text-blob transition-colors cursor-pointer">
-                        Lessons
-                    </button>
-
-                    <a href="https://wiki.blobstudies.com" class="hover:text-blob transition-colors">
-                        BlobWiki
-                    </a>
-
-                    <button onclick="document.getElementById('Animations').scrollIntoView({ behavior: 'smooth' })"
-                        class="hover:text-blob transition-colors cursor-pointer">
-                        Animations
-                    </button>
-
-                </div>
-            </div>
-        </nav>
-
-        <div class="w-full bg-slate-900 backdrop-blur-md border-b border-white/5 py-3 relative">
-            <div class="container mx-auto px-6">
-                <div
-                    class="bg-gradient-to-r from-slate-800/80 to-blob-dark/40 backdrop-blur-md border border-slate-700/50 p-3 sm:px-6 rounded-2xl shadow-lg shadow-blob/10 flex flex-col sm:flex-row items-center justify-between gap-4 transition-all hover:border-blob/50">
-                    <div class="flex items-center gap-3 text-center sm:text-left">
-                        <span
-                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blob/20 text-blob-light text-sm">
-                            📢
-                        </span>
-                        <p class="text-2xl font-medium text-slate-300">
-                            <strong class="text-white">NEW:</strong> Animations by Vince Major a.k.a.
-                            <a href="https://x.com/benz_pilled" target="_blank"
-                                class="hover:text-blob-light transition-colors">@benz_pilled</a>!
-                        </p>
+        <div class="notice-bar" role="region" aria-label="Announcements">
+            <div class="container notice-inner">
+                <div class="notice-viewport">
+                    <div class="notice-track" id="notice-track">
+                        <div class="notice-slide">
+                            <span class="notice-label">UPDATE</span>
+                            Animations by Vince Major (<a href="https://x.com/benz_pilled" target="_blank"
+                                rel="noopener noreferrer">@benz_pilled</a>) are indexed below.
+                        </div>
+                        <div class="notice-slide">
+                            <span class="notice-label">COURSE</span>
+                            CBS101 lessons 1–5 are LIVE! CBS201 and other courses on the way.
+                        </div>
+                        <div class="notice-slide">
+                            <span class="notice-label">ARCHIVE</span>
+                            BlobWiki has been removed from this site.
+                        </div>
                     </div>
-
-                    <button onclick="document.getElementById('Animations').scrollIntoView({ behavior: 'smooth' })"
-                        class="text-sm font-bold text-white bg-white/10 hover:bg-blob px-5 py-2 rounded-full transition-colors whitespace-nowrap cursor-pointer">
-                        Watch Now &rarr;
-                    </button>
-
+                </div>
+                <div class="notice-controls">
+                    <button class="notice-btn" type="button" id="notice-prev"
+                        aria-label="Previous announcement">&larr;</button>
+                    <span class="notice-count" id="notice-count" aria-live="polite">1/3</span>
+                    <button class="notice-btn" type="button" id="notice-next"
+                        aria-label="Next announcement">&rarr;</button>
                 </div>
             </div>
         </div>
     </header>
 
-    <header class="container mx-auto px-6 pt-10 pb-8 text-center relative z-10">
-        <div class="max-w-3xl mx-auto">
-            <h1 class="text-5xl md:text-6xl font-bold mb-6 text-white leading-tight">
-                Demystifying the <span
-                    class="text-transparent bg-clip-text bg-gradient-to-r from-blob-light to-pink-500">Foreign Policy
-                    Blob</span>
-            </h1>
-            <p class="text-xl text-slate-200 mb-10 leading-relaxed">
-                Welcome to Blob Studies. Learn about the American foreign policy establishment through the lens of Mike
-                Benz's Blob framework.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-
-                <button onclick="document.getElementById('CBS101').scrollIntoView({ behavior: 'smooth' })"
-                    class="px-8 py-4 bg-blob hover:bg-blob-dark text-white rounded-full font-semibold transition-transform transform hover:-translate-y-1 shadow-lg shadow-blob/30">
-                    Start Learning
-                </button>
-
-                <a href="https://wiki.blobstudies.com" target="_blank"
-                    class="px-8 py-4 bg-white border-2 border-slate-200 hover:border-blob text-slate-700 rounded-full font-semibold transition-all shadow-sm">
-                    Explore BlobWiki
-                </a>
-
-            </div>
-        </div>
-    </header>
-
-    <section class="container mx-auto px-6 pb-24 relative z-10">
-        <div
-            class="max-w-3xl mx-auto bg-none backdrop-blur-md border border-white/10 p-4 rounded-3xl shadow-2xl shadow-black/10">
-
-            <div class="w-full aspect-video rounded-2xl overflow-hidden shadow-xl">
-                <iframe class="w-full h-full" src="https://www.youtube.com/embed/JJY3k8Njaf8"
-                    title="Mike Benz Reacts to Blob Studies" frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                </iframe>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="container mx-auto px-6 pb-24 relative z-10" id="CBS101" style="scroll-margin-top: 250px;">
-
-        <style>
-            .hide-scrollbar::-webkit-scrollbar {
-                display: none;
-            }
-
-            .hide-scrollbar {
-                -ms-overflow-style: none;
-                scrollbar-width: none;
-            }
-        </style>
-
-        <div class="flex items-end justify-between mb-8">
-            <div>
-                <h2 class="text-3xl font-bold text-white mb-2">CBS101</h2>
-                <p class="text-slate-400">Introduction to Critical Blob Studies.</p>
-            </div>
-            <a href="https://blobstudies.substack.com" target="_blank"
-                class="hidden sm:inline-flex text-blob-light hover:text-white font-semibold transition-colors items-center gap-1">
-                View all <span aria-hidden="true">&rarr;</span>
-            </a>
-        </div>
-
-        <div class="relative group">
-
-            <button onclick="document.getElementById('lesson-slider').scrollBy({left: -400, behavior: 'smooth'})"
-                class="absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 hidden md:flex items-center justify-center bg-slate-800 text-white rounded-full shadow-lg border border-slate-600 opacity-0 group-hover:opacity-100 transition-all hover:bg-blob hover:scale-110 focus:outline-none"
-                aria-label="Scroll left">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                </svg>
-            </button>
-
-            <div id="lesson-slider"
-                class="flex overflow-x-auto gap-6 pt-6 pb-12 -mt-6 snap-x snap-mandatory hide-scrollbar bg-transparent shadow-none border-none ring-0 outline-none">
-
-                <a href="https://blobstudies.substack.com/p/cbs101-lesson-1-what-is-the-blob" target="_blank"
-                    class="snap-start shrink-0 w-[300px] md:w-[380px] bg-slate-800/60 backdrop-blur-md border border-slate-700/50 hover:border-blob/50 rounded-3xl p-6 flex flex-col shadow-none transition-all hover:-translate-y-1">
-                    <div class="flex items-center justify-between mb-4">
-                        <span
-                            class="py-1 px-3 rounded-full bg-blob/20 text-blob-light text-xs font-bold uppercase tracking-wider">Lesson
-                            1</span>
-                        <span class="text-xs text-slate-500 font-medium">CBS101</span>
+    <main id="top">
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <h1>Blob Studies</h1>
+                    <p class="lead">
+                        Learn about how and why the CIA and Deep State do regime change color revolutions and other
+                        forms of covert political warfare around the globe, including here in the United States.
+                    </p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="#courses">Browse Lessons</a>
+                        <a class="btn" href="#animations">BenzPilled Animations</a>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2 leading-snug">What is the Blob?</h3>
-                    <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">The State-CIA-Pentagon Trifecta and
-                        the Whole-of-Society Quadrants.</p>
-                    <div class="mt-auto pt-4 border-t border-slate-700/50 flex items-center justify-between">
-                        <span class="text-xs text-slate-400">By The Chungster</span>
-                        <span class="text-sm font-semibold text-white flex items-center gap-1">Read &rarr;</span>
-                    </div>
-                </a>
-
-                <a href="https://blobstudies.substack.com/p/cbs-101-lesson-2-which-side-is-the" target="_blank"
-                    class="snap-start shrink-0 w-[300px] md:w-[380px] bg-slate-800/60 backdrop-blur-md border border-slate-700/50 hover:border-blob/50 rounded-3xl p-6 flex flex-col shadow-none transition-all hover:-translate-y-1">
-                    <div class="flex items-center justify-between mb-4">
-                        <span
-                            class="py-1 px-3 rounded-full bg-blob/20 text-blob-light text-xs font-bold uppercase tracking-wider">Lesson
-                            2</span>
-                        <span class="text-xs text-slate-500 font-medium">CBS101</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2 leading-snug">Which side is the Blob on?</h3>
-                    <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">National Interests and Capacity
-                        Building.</p>
-                    <div class="mt-auto pt-4 border-t border-slate-700/50 flex items-center justify-between">
-                        <span class="text-xs text-slate-400">By The Chungster</span>
-                        <span class="text-sm font-semibold text-white flex items-center gap-1">Read &rarr;</span>
-                    </div>
-                </a>
-
-                <a href="https://blobstudies.substack.com/p/cbs101-lesson-3-how-does-the-blob" target="_blank"
-                    class="snap-start shrink-0 w-[300px] md:w-[380px] bg-slate-800/60 backdrop-blur-md border border-slate-700/50 hover:border-blob/50 rounded-3xl p-6 flex flex-col shadow-none transition-all hover:-translate-y-1">
-                    <div class="flex items-center justify-between mb-4">
-                        <span
-                            class="py-1 px-3 rounded-full bg-blob/20 text-blob-light text-xs font-bold uppercase tracking-wider">Lesson
-                            3</span>
-                        <span class="text-xs text-slate-500 font-medium">CBS101</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2 leading-snug">How does the Blob Operate?</h3>
-                    <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">The 6 categories of Political
-                        Warfare Operations.</p>
-                    <div class="mt-auto pt-4 border-t border-slate-700/50 flex items-center justify-between">
-                        <span class="text-xs text-slate-400">By The Chungster</span>
-                        <span class="text-sm font-semibold text-white flex items-center gap-1">Read &rarr;</span>
-                    </div>
-                </a>
-
-                <a href="https://blobstudies.substack.com/p/cbs101-lesson-4-how-the-blob-came" target="_blank"
-                    class="snap-start shrink-0 w-[300px] md:w-[380px] bg-slate-800/60 backdrop-blur-md border border-slate-700/50 hover:border-blob/50 rounded-3xl p-6 flex flex-col shadow-none transition-all hover:-translate-y-1">
-                    <div class="flex items-center justify-between mb-4">
-                        <span
-                            class="py-1 px-3 rounded-full bg-blob/20 text-blob-light text-xs font-bold uppercase tracking-wider">Lesson
-                            4</span>
-                        <span class="text-xs text-slate-500 font-medium">CBS101</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2 leading-snug">How the Blob came home</h3>
-                    <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">Rule of Law, 2020, False Flags, and
-                        the Censorship Industry.</p>
-                    <div class="mt-auto pt-4 border-t border-slate-700/50 flex items-center justify-between">
-                        <span class="text-xs text-slate-400">By The Chungster</span>
-                        <span class="text-sm font-semibold text-white flex items-center gap-1">Read &rarr;</span>
-                    </div>
-                </a>
-
-                <a href="https://blobstudies.substack.com/p/cbs101-lesson-5-signs-of-a-blob-operation" target="_blank"
-                    class="snap-start shrink-0 w-[300px] md:w-[380px] bg-slate-800/60 backdrop-blur-md border border-slate-700/50 hover:border-blob/50 rounded-3xl p-6 flex flex-col shadow-none transition-all hover:-translate-y-1">
-                    <div class="flex items-center justify-between mb-4">
-                        <span
-                            class="py-1 px-3 rounded-full bg-blob/20 text-blob-light text-xs font-bold uppercase tracking-wider">Lesson
-                            5</span>
-                        <span class="text-xs text-slate-500 font-medium">CBS101</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2 leading-snug">Signs of a Blob Operation</h3>
-                    <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">Applying Lessons 1-4 to future
-                        events</p>
-                    <div class="mt-auto pt-4 border-t border-slate-700/50 flex items-center justify-between">
-                        <span class="text-xs text-slate-400">By The Chungster</span>
-                        <span class="text-sm font-semibold text-white flex items-center gap-1">Read &rarr;</span>
-                    </div>
-                </a>
-
-            </div>
-
-            <button onclick="document.getElementById('lesson-slider').scrollBy({left: 400, behavior: 'smooth'})"
-                class="absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 hidden md:flex items-center justify-center bg-slate-800 text-white rounded-full shadow-lg border border-slate-600 opacity-0 group-hover:opacity-100 transition-all hover:bg-blob hover:scale-110 focus:outline-none"
-                aria-label="Scroll right">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-            </button>
-
-        </div>
-    </section>
-
-    <section class="container mx-auto px-6 pb-24 relative z-10" id="Animations" style="scroll-margin-top: 250px;">
-
-        <style>
-            .hide-scrollbar::-webkit-scrollbar {
-                display: none;
-            }
-
-            .hide-scrollbar {
-                -ms-overflow-style: none;
-                scrollbar-width: none;
-            }
-
-            .twitter-tweet {
-                margin-top: 0 !important;
-                margin-bottom: 0 !important;
-                width: 100% !important;
-            }
-        </style>
-
-        <div class="flex items-end justify-between mb-8">
-            <div>
-                <h2 class="text-3xl font-bold text-white mb-2">Benz Pilled Animations</h2>
-                <p class="text-slate-400">Animated short excerpts of Mike Benz content by Vince Major.</p>
-            </div>
-            <a href="https://youtube.com/@benz_pilled" target="_blank"
-                class="hidden sm:inline-flex text-blob-light hover:text-white font-semibold transition-colors items-center gap-1">
-                See More <span aria-hidden="true">&rarr;</span>
-            </a>
-        </div>
-
-        <div class="relative group">
-
-            <button onclick="document.getElementById('video-slider').scrollBy({left: -400, behavior: 'smooth'})"
-                class="absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 hidden md:flex items-center justify-center bg-slate-800 text-white rounded-full shadow-lg border border-slate-600 opacity-0 group-hover:opacity-100 transition-all hover:bg-blob hover:scale-110 focus:outline-none"
-                aria-label="Scroll left">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                </svg>
-            </button>
-
-            <div id="video-slider" class="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory hide-scrollbar">
-
-                <div
-                    class="snap-start shrink-0 w-[320px] md:w-[450px] h-[260px] flex flex-col bg-black rounded-xl overflow-hidden border border-slate-700 shadow-lg justify-center relative">
-                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/0wUJtOH1Slc"
-                        title="YouTube video player" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
                 </div>
 
-                <div
-                    class="snap-start shrink-0 w-[320px] md:w-[450px] h-[260px] flex flex-col bg-black rounded-xl overflow-hidden border border-slate-700 shadow-lg justify-center relative">
-                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/rX8evh5hZXQ"
-                        title="YouTube video player" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
+                <div class="featured-video">
+                    <div class="embed-16x9">
+                        <iframe src="https://www.youtube.com/embed/JJY3k8Njaf8" title="Mike Benz reacts to Blob Studies"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="caption">DISCLAIMER: This website is NOT approved or endorsed by Mike Benz. BlobStudies
+                        does not speak for him in any capacity.</div>
                 </div>
-
-                <div
-                    class="snap-start shrink-0 w-[320px] md:w-[450px] h-[260px] flex flex-col bg-black rounded-xl overflow-hidden border border-slate-700 shadow-lg justify-center relative">
-                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/Q7Rxyy-e5Lk"
-                        title="YouTube video player" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
-                </div>
-                <div
-                    class="snap-start shrink-0 w-[320px] md:w-[450px] h-[260px] flex flex-col bg-black rounded-xl overflow-hidden border border-slate-700 shadow-lg justify-center relative">
-                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/GQ1To83JCUY"
-                        title="YouTube video player" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
-                </div>
-
-                <div
-                    class="snap-start shrink-0 w-[320px] md:w-[450px] h-[260px] flex flex-col bg-black rounded-xl overflow-hidden border border-slate-700 shadow-lg justify-center relative">
-                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/RONFlyRaclg"
-                        title="YouTube video player" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
-                </div>
-
-                <div
-                    class="snap-start shrink-0 w-[320px] md:w-[450px] h-[260px] flex flex-col bg-black rounded-xl overflow-hidden border border-slate-700 shadow-lg justify-center relative">
-                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/N1QyCbnLLKg"
-                        title="YouTube video player" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
-                </div>
-
             </div>
+        </section>
 
-            <button onclick="document.getElementById('video-slider').scrollBy({left: 400, behavior: 'smooth'})"
-                class="absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 hidden md:flex items-center justify-center bg-slate-800 text-white rounded-full shadow-lg border border-slate-600 opacity-0 group-hover:opacity-100 transition-all hover:bg-blob hover:scale-110 focus:outline-none"
-                aria-label="Scroll right">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-            </button>
+        <section class="section" id="courses">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Substack Courses</h2>
+                        <p class="section-sub">Select a course track to view its lessons.</p>
+                    </div>
+                    <a href="https://blobstudies.substack.com" target="_blank" rel="noopener noreferrer">All posts on
+                        Substack</a>
+                </div>
 
+                <div class="course-tabs" role="tablist" aria-label="Courses">
+                    <button class="tab-btn" role="tab" id="tab-cbs101" aria-controls="panel-cbs101" aria-selected="true"
+                        data-course="cbs101">
+                        CBS101 · Intro
+                    </button>
+                    <button class="tab-btn" role="tab" id="tab-cbs201" aria-controls="panel-cbs201"
+                        aria-selected="false" data-course="cbs201">
+                        CBS201 · Blob Adversaries (Upcoming)
+                    </button>
+                </div>
+
+                <div class="course-panel" id="panel-cbs101" role="tabpanel" aria-labelledby="tab-cbs101">
+                    <div class="lesson-grid">
+                        <a class="lesson-card"
+                            href="https://blobstudies.substack.com/p/cbs101-lesson-1-what-is-the-blob" target="_blank"
+                            rel="noopener noreferrer">
+                            <div class="lesson-meta"><span>LESSON 1</span><span>CBS101</span></div>
+                            <h3>What is the Blob?</h3>
+                            <p>The State-CIA-Pentagon trifecta and the whole-of-society quadrants.</p>
+                            <div class="lesson-foot"><span>The Chungster</span><strong>Read</strong></div>
+                        </a>
+
+                        <a class="lesson-card"
+                            href="https://blobstudies.substack.com/p/cbs-101-lesson-2-which-side-is-the" target="_blank"
+                            rel="noopener noreferrer">
+                            <div class="lesson-meta"><span>LESSON 2</span><span>CBS101</span></div>
+                            <h3>Which side is the Blob on?</h3>
+                            <p>National interests and capacity building.</p>
+                            <div class="lesson-foot"><span>The Chungster</span><strong>Read</strong></div>
+                        </a>
+
+                        <a class="lesson-card"
+                            href="https://blobstudies.substack.com/p/cbs101-lesson-3-how-does-the-blob" target="_blank"
+                            rel="noopener noreferrer">
+                            <div class="lesson-meta"><span>LESSON 3</span><span>CBS101</span></div>
+                            <h3>How does the Blob Operate?</h3>
+                            <p>The six categories of political warfare operations.</p>
+                            <div class="lesson-foot"><span>The Chungster</span><strong>Read</strong></div>
+                        </a>
+
+                        <a class="lesson-card"
+                            href="https://blobstudies.substack.com/p/cbs101-lesson-4-how-the-blob-came" target="_blank"
+                            rel="noopener noreferrer">
+                            <div class="lesson-meta"><span>LESSON 4</span><span>CBS101</span></div>
+                            <h3>How the Blob came home</h3>
+                            <p>Rule of law, 2020, false flags, and the censorship industry.</p>
+                            <div class="lesson-foot"><span>The Chungster</span><strong>Read</strong></div>
+                        </a>
+
+                        <a class="lesson-card"
+                            href="https://blobstudies.substack.com/p/cbs101-lesson-5-signs-of-a-blob-operation"
+                            target="_blank" rel="noopener noreferrer">
+                            <div class="lesson-meta"><span>LESSON 5</span><span>CBS101</span></div>
+                            <h3>Signs of a Blob Operation</h3>
+                            <p>Applying Lessons 1–4 to developing events.</p>
+                            <div class="lesson-foot"><span>The Chungster</span><strong>Read</strong></div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="course-panel" id="panel-cbs201" role="tabpanel" aria-labelledby="tab-cbs201" hidden>
+                    <div class="empty-course">
+                        No lessons published in CBS201 yet. Lesson cards will be added here as new Substack modules are
+                        released.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="animations">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Benz Pilled Animations</h2>
+                        <p class="section-sub">Animations by the best in the game: Vince Major (<a
+                                href="https://x.com/benz_pilled" target="_blank"
+                                rel="noopener noreferrer">@benz_pilled</a>).</p>
+                    </div>
+                    <a href="https://www.youtube.com/@benz_pilled" target="_blank" rel="noopener noreferrer">Vince Major
+                        YouTube
+                        channel</a>
+                </div>
+
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe src="https://www.youtube.com/embed/0wUJtOH1Slc" title="Benz Pilled animation 1"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe src="https://www.youtube.com/embed/cDyRFxntAXg?si=RGi0hYSv36_BVk34"
+                                title="Benz Pilled animation 2" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe src="https://www.youtube.com/embed/Q7Rxyy-e5Lk" title="Benz Pilled animation 3"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe src="https://www.youtube.com/embed/GQ1To83JCUY" title="Benz Pilled animation 4"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe src="https://www.youtube.com/embed/RONFlyRaclg" title="Benz Pilled animation 5"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe src="https://www.youtube.com/embed/N1QyCbnLLKg" title="Benz Pilled animation 6"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="mike-benz">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Mike Benz Clips</h2>
+                        <p class="section-sub">From the Professor himself (<a href="https://x.com/mikebenzcyber"
+                                target="_blank" rel="noopener noreferrer">@MikeBenzCyber</a>).</p>
+                    </div>
+                    <a href="https://www.youtube.com/@MikeBenzCyberOfficial" target="_blank"
+                        rel="noopener noreferrer">Mike Benz YouTube channel</a>
+                </div>
+
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/iaC5eZ65o6o?si=osUL0e5w0yTm3Zsz"
+                                title="Mike Benz segment 0" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/ENVe5FiPxYg?si=WgdRk5-Y8F1SR3Kt"
+                                title="Mike Benz segment 1" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/gzdZp11SQMo?si=a0KRquWZ9yyJGvDN"
+                                title="Mike Benz segment 2" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/YmG6_Qq9JWE?si=PlRTKxMFPGbIY00k"
+                                title="Mike Benz segment 3" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/3umypt9KFNY?si=XmOosKjreEX_hSiM"
+                                title="Mike Benz segment 4" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/Q9ikX-HQBqc?si=6Fy6y1Qp33QlREql"
+                                title="Mike Benz segment 5" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="my-channel">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Chungstream</h2>
+                        <p class="section-sub">My own thing. Loosely based on BlobStudies, but other stuff too (<a
+                                href="https://x.com/chungster_" target="_blank"
+                                rel="noopener noreferrer">@Chungster_</a>).</p>
+                    </div>
+                    <a href="https://www.youtube.com/@TheChungster" target="_blank" rel="noopener noreferrer">Chungster
+                        YouTube
+                        channel</a>
+                </div>
+
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/u1clXFRBYXk?si=MhEIt7PDFxoDMSs_"
+                                title="" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/ZAOI1fBGue4?si=eM4NSzFojneAgU9W"
+                                title="" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/U86HQqvVcxk?si=pYQNIkLoHCzTWIzq"
+                                title="" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/zUduIJbECNk?si=IC6WgdXRr2FUmrp6"
+                                title="" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/k8WjnXBAfWw?si=TU9jbBJa3cD1cpGW"
+                                title="" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="embed-16x9">
+                            <iframe data-video-id="" src="https://www.youtube.com/embed/JD_aY3zDk8I?si=sqZ8QjE3FssL2yY1"
+                                title="" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Blob Studies</span>
+            <span><a href="https://blobstudies.substack.com" target="_blank"
+                    rel="noopener noreferrer">Substack</a></span>
         </div>
-    </section>
-
-    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-
-    <footer class="bg-slate-150 text-slate-400 py-10 text-center">
-        <p class="mb-2">© 2026 Blob Studies. All rights reserved.</p>
     </footer>
 
+    <script>
+        (function () {
+            const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+            const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+            function selectTab(targetId) {
+                tabs.forEach((tab) => {
+                    const active = tab.getAttribute('aria-controls') === targetId;
+                    tab.setAttribute('aria-selected', String(active));
+                });
+                panels.forEach((panel) => {
+                    panel.hidden = panel.id !== targetId;
+                });
+            }
+
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    selectTab(tab.getAttribute('aria-controls'));
+                });
+            });
+        })();
+        (function () {
+            const track = document.getElementById('notice-track');
+            const prev = document.getElementById('notice-prev');
+            const next = document.getElementById('notice-next');
+            const count = document.getElementById('notice-count');
+            if (!track || !prev || !next || !count) return;
+
+            const slides = track.children;
+            const total = slides.length;
+            if (total <= 1) return;
+
+            let index = 0;
+            let timer = null;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function render() {
+                track.style.transform = `translateX(-${index * 100}%)`;
+                count.textContent = `${index + 1}/${total}`;
+            }
+
+            function step(delta) {
+                index = (index + delta + total) % total;
+                render();
+            }
+
+            function startAuto() {
+                if (reducedMotion) return;
+                stopAuto();
+                timer = window.setInterval(() => step(1), 6500);
+            }
+
+            function stopAuto() {
+                if (timer !== null) {
+                    window.clearInterval(timer);
+                    timer = null;
+                }
+            }
+
+            prev.addEventListener('click', () => { step(-1); startAuto(); });
+            next.addEventListener('click', () => { step(1); startAuto(); });
+
+            const bar = track.closest('.notice-bar');
+            if (bar) {
+                bar.addEventListener('mouseenter', stopAuto);
+                bar.addEventListener('mouseleave', startAuto);
+                bar.addEventListener('focusin', stopAuto);
+                bar.addEventListener('focusout', startAuto);
+            }
+
+            render();
+            startAuto();
+        })();
+    </script>
 </body>
 
 </html>
